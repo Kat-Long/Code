@@ -268,6 +268,8 @@
     <script>
         let currentLanguage = 'ja';
 try { if (localStorage.getItem('site-lang') === 'zh') currentLanguage = 'zh'; } catch (e) {}
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('lang') === 'zh') { currentLanguage = 'zh'; try { localStorage.setItem('site-lang', 'zh'); } catch (e) {} }
         let articlesData = [];
 
         async function loadHomeArticles() {
@@ -345,7 +347,11 @@ try { if (localStorage.getItem('site-lang') === 'zh') currentLanguage = 'zh'; } 
                 if (element) element.scrollIntoView({ behavior: 'smooth' });
             }
         }
-        window.addEventListener('DOMContentLoaded', loadHomeArticles);
+        window.addEventListener('DOMContentLoaded', () => {
+            updateLanguage();
+            updateButtonText();
+            loadHomeArticles();
+        });
 
         async function handleFormSubmit(event) {
             event.preventDefault();
